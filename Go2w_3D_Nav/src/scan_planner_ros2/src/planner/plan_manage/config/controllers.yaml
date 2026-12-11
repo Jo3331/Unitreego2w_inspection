@@ -5,7 +5,7 @@ closed_loop_controller:
     heading_error_threshold: 0.8
     kp_pos: 0.8
     kp_yaw: 1.5
-    max_vx: 0.55
+    max_vx: 0.35 #old 0.55
     max_vy: 0.15
     max_vyaw: 0.3
     finish_dist: 0.15

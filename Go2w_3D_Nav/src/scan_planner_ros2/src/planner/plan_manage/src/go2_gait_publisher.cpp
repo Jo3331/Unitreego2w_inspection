@@ -24,7 +24,7 @@ public:
     calf_swing_ = declare_parameter<double>("calf_swing", 0.42);
 
     odom_sub_ = create_subscription<nav_msgs::msg::Odometry>(
-        "body_pose", rclcpp::SensorDataQoS(),
+        "body_pose", rclcpp::SensorDataQoS().reliable(),
         std::bind(&Go2GaitPublisher::odomCallback, this, std::placeholders::_1));
     joint_pub_ = create_publisher<sensor_msgs::msg::JointState>("joint_states", 10);
     timer_ = create_wall_timer(

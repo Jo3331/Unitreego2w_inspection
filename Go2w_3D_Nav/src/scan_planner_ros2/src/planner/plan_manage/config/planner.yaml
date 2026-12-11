@@ -34,12 +34,10 @@ scan_planner_node:
     # at the nearest path point; stair height differences remain unchanged.
     grid_map.obstacles_inflation_z_up: 0.0  # 0.1 -> 0.0
     grid_map.obstacles_inflation_z_down: 0.15
-    grid_map.frame_id: world
+    grid_map.frame_id: map
     grid_map.sliding_map_frame_id: sliding_map
     grid_map.ground_height: 0.0
     grid_map.sensor_type: lidar
-    grid_map.cloud_is_world: true
-    grid_map.need_extrinsic: false
 
     grid_map.cx: 321.04638671875
     grid_map.cy: 243.44969177246094

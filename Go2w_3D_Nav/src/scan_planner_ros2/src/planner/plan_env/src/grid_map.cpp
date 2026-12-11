@@ -159,15 +159,15 @@ void GridMap::initMap(rclcpp::Node *node)
   else if (mp_.sensor_type_ == "lidar")
   {
     lidar_pose_sub_ = node_->create_subscription<nav_msgs::msg::Odometry>(
-        "sensor_pose", rclcpp::SensorDataQoS(),
+        "sensor_pose", rclcpp::SensorDataQoS().reliable(),
         std::bind(&GridMap::sensorPoseCallback, this, std::placeholders::_1));
     cloud_sub_ = node_->create_subscription<sensor_msgs::msg::PointCloud2>(
-        "cloud", rclcpp::SensorDataQoS(),
+        "cloud", rclcpp::SensorDataQoS().reliable(),
         std::bind(&GridMap::cloudCallback, this, std::placeholders::_1));
   }
 
   sliding_map_frame_sub_ = node_->create_subscription<nav_msgs::msg::Odometry>(
-      "body_pose", rclcpp::SensorDataQoS(),
+      "body_pose", rclcpp::SensorDataQoS().reliable(),
       std::bind(&GridMap::slidingMapFrameCallback, this, std::placeholders::_1));
 
   occ_timer_ = node_->create_wall_timer(std::chrono::milliseconds(50),

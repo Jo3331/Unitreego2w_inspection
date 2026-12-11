@@ -59,6 +59,29 @@ def find_floor_transform(points: np.ndarray, sample_points: int, distance: float
     return rotation, np.array([0.0, 0.0, floor_z]), plane
 
 
+def smooth_ground_z(points, normals, horizontal_normal_z, radius, z_tol=0.15):
+    """Median-smooth floor-point Z within an XY radius.
+
+    FAST-LIO leaves small high-frequency Z ripple on flat floors; the
+    tomography kernel keeps the highest return per XY cell, which turns that
+    ripple into wavy elevation.  Replacing each floor point Z with its local
+    XY-neighborhood median flattens the ripple while leaving stair treads
+    (deeper than radius) intact.
+    """
+    idx = np.flatnonzero(normals[:, 2] > horizontal_normal_z)
+    if idx.size < 3:
+        return 0
+    xy = points[idx, :2]
+    z = points[idx, 2]
+    tree = cKDTree(xy)
+    for k, nb in enumerate(tree.query_ball_point(xy, radius)):
+        nb = np.asarray(nb)
+        sel = nb[np.abs(z[nb] - z[k]) <= z_tol]
+        if sel.size >= 3:
+            points[idx[k], 2] = np.median(z[sel])
+    return int(idx.size)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("input", type=Path, help="Elevator-LIO source PCD in its original map frame")
@@ -68,6 +91,8 @@ def main():
     parser.add_argument("--normal-radius", type=float, default=0.30)
     parser.add_argument("--normal-max-nn", type=int, default=40)
     parser.add_argument("--horizontal-normal-z", type=float, default=0.70)
+    parser.add_argument("--ground-smooth-radius", type=float, default=0.0,
+                        help="Median-smooth floor-point Z within this XY radius (m); 0 disables")
     parser.add_argument("--sample-points", type=int, default=160000)
     parser.add_argument("--plane-distance", type=float, default=0.04)
     parser.add_argument("--plane-iterations", type=int, default=1000)
@@ -106,6 +131,10 @@ def main():
     view_direction = nearest_pose - points
     flip = np.einsum("ij,ij->i", normals, view_direction) < 0.0
     normals[flip] *= -1.0
+
+    if args.ground_smooth_radius > 0.0:
+        n_floor = smooth_ground_z(points, normals, args.horizontal_normal_z, args.ground_smooth_radius)
+        print(f"Smoothed floor Z within {args.ground_smooth_radius:.2f} m radius ({n_floor} floor points)")
 
     ceiling = normals[:, 2] < -args.horizontal_normal_z
     floor = normals[:, 2] > args.horizontal_normal_z

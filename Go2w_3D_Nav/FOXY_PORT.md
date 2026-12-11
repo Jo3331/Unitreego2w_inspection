@@ -1,7 +1,7 @@
 # Unitree 端侧 Foxy 部署说明
 
 本工作空间是 `/home/hjj/Go2w_3D_Nav`（Humble 版）的 **Foxy 专用副本**，部署到 Unitree
-机器人 `192.168.123.18`。本机 Humble 工作空间未被改动。
+机器人 `192.168.x.x`。本机 Humble 工作空间未被改动。
 
 状态：**25 个包全部编译通过**，四条导航链路（LIO / JIE / PCT→SCAN / DDDMR）加离线
 PCD 流程均已在机器人上启动验证。
@@ -12,7 +12,7 @@ PCD 流程均已在机器人上启动验证。
 
 | 项目 | 本机（Humble） | 机器人（Foxy） |
 |---|---|---|
-| 主机 | — | `192.168.123.18`，用户 `unitree`，主机名 `ubuntu` |
+| 主机 | — | `192.168.x.x`，用户 `unitree`，主机名 `ubuntu` |
 | 架构 | x86_64 | **aarch64（Jetson, tegra）** |
 | 系统 | Ubuntu 22.04 | **Ubuntu 20.04.5** |
 | ROS | Humble | **Foxy** |

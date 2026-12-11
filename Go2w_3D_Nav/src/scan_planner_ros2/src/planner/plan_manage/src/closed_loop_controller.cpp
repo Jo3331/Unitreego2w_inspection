@@ -43,7 +43,7 @@ public:
         "planning/bspline", 10,
         std::bind(&ClosedLoopController::bsplineCallback, this, std::placeholders::_1));
     odom_sub_ = create_subscription<nav_msgs::msg::Odometry>(
-        "body_pose", rclcpp::SensorDataQoS(),
+        "body_pose", rclcpp::SensorDataQoS().reliable(),
         std::bind(&ClosedLoopController::odomCallback, this, std::placeholders::_1));
     cmd_vel_pub_ = create_publisher<geometry_msgs::msg::Twist>("cmd_vel", 20);
     execution_frozen_pub_ = create_publisher<std_msgs::msg::Bool>("planning/go2_execution_frozen", 10);

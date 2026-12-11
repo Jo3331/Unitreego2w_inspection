@@ -73,7 +73,7 @@ namespace scan_planner
     safety_timer_ = node_->create_wall_timer(std::chrono::milliseconds(50),
                                              std::bind(&SCANReplanFSM::checkCollisionCallback, this));
     odom_sub_ = node_->create_subscription<nav_msgs::msg::Odometry>(
-        "body_pose", rclcpp::SensorDataQoS(),
+        "body_pose", rclcpp::SensorDataQoS().reliable(),
         std::bind(&SCANReplanFSM::odometryCallback, this, std::placeholders::_1));
     go2_execution_frozen_sub_ = node_->create_subscription<std_msgs::msg::Bool>(
         "planning/go2_execution_frozen", 10,

@@ -120,8 +120,8 @@ LIONode::LIONode(std::shared_ptr<lio_ros::Node> node)
     odom_path_pub_ = node_->advertise<lio_ros::Path>("path_topic_name", 50);
     /****** Topic Subscriber ******/
     pointcloud_sub_ = lidar_type == LidarType::Livox ?
-        node_->subscribe<lio_ros::CustomMsg>(lidar_topic_name, 5000, pcl_cbk_custom, true):
-        node_->subscribe<lio_ros::PointCloud2>(lidar_topic_name, 5000, pcl_cbk_pc2, true);
+        node_->subscribe<lio_ros::CustomMsg>(lidar_topic_name, 5000, pcl_cbk_custom, false):
+        node_->subscribe<lio_ros::PointCloud2>(lidar_topic_name, 5000, pcl_cbk_pc2, false);
     imu_sub_ = node_->subscribe<lio_ros::Imu>(imu_topic_name, 100000, imu_cbk, true);
     wheel_sub_ = node_->subscribe<lio_ros::WheelInfo>(wheel_topic_name, 5000, wheel_cbk, true);
     /****** Timer ******/

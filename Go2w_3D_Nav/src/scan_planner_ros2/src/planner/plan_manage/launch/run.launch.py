@@ -106,7 +106,7 @@ def _setup(context):
         "fsm.navi_mode": navi_mode,
         "fsm.planning_horizon": planning_horizon,
         "manager.planning_horizon": planning_horizon,
-        "grid_map.frame_id": "world",
+        "grid_map.frame_id": "map",
         "grid_map.sensor_type": sensor_type,
         "grid_map.cloud_is_world": cloud_is_world,
         "grid_map.need_extrinsic": need_extrinsic,

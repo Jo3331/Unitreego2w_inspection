@@ -14,7 +14,7 @@ class SceneGo2(Scene):
         self.map.ground_h = 0.0  # 旧值 -1.0（贴 8F 平台中位 -0.498）
         self.map.ground_min_h = -0.3
         self.map.ground_max_h = 9.0
-        self.map.normal_ground_min_z = 0.0
+        self.map.normal_ground_min_z = 0.7  # 旧值 0.5（更早 -0.15）
         # Keep vertical sampling fine enough to identify the walking surface.
         # A very large value makes the tomography kernel select the highest
         # return in each XY cell, which can be the ceiling.

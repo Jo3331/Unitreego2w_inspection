@@ -74,6 +74,22 @@ Visualization Manager:
       Use Fixed Frame: true
       Selectable: true
     - Class: rviz_default_plugins/PointCloud2
+      Name: PCT Tomogram
+      Enabled: true
+      Topic:
+        Depth: 1
+        Durability Policy: Transient Local
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /pct_tomogram
+      Queue Size: 1
+      Style: Points
+      Size (Pixels): 4
+      Color Transformer: FlatColor
+      Color: 60; 220; 110
+      Use Fixed Frame: true
+      Selectable: true
+    - Class: rviz_default_plugins/PointCloud2
       Name: DDMR Traversable Map
       Enabled: true
       Topic:
@@ -106,6 +122,19 @@ Visualization Manager:
       Alpha: 0.70
       Use Fixed Frame: true
       Selectable: true
+    - Class: rviz_default_plugins/Path
+      Name: PCT Path
+      Enabled: true
+      Topic:
+        Depth: 1
+        Durability Policy: Transient Local
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /initial_path
+      Buffer Length: 1
+      Line Style: Lines
+      Line Width: 0.06
+      Color: 40; 200; 220
     - Class: rviz_default_plugins/Path
       Name: DDMR Global Path
       Enabled: true

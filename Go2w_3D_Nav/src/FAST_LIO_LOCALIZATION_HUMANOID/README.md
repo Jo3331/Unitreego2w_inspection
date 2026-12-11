@@ -136,7 +136,7 @@ If you need to adjust the extrinsics of the pointcloud and IMU, just modify the 
 
     "lidar_configs" : [
     {
-      "ip" : "192.168.123.120",
+      "ip" : "192.168.x.x",
       "pcl_data_type" : 1,
       "pattern_mode" : 0,
       "extrinsic_parameter" : {

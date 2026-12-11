@@ -7,7 +7,7 @@
     filter_size_map: 0.20
     cube_side_length: 1000.0
     runtime_pos_log_enable: false
-    map_file_path: "./go2w_fastlio_map.pcd"
+    map_file_path: "/home/unitree/Go2w_3D_Nav/src/FAST_LIO_LOCALIZATION_HUMANOID/FAST_LIO/PCD/go2w_fastlio_map_v2.pcd"
 
     common:
       # Mid360s through livox_ros_driver2.
